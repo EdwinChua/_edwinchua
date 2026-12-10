@@ -15,4 +15,4 @@ Set up 2026-12-09 in `~/.aws/config` (backup `config.bak-20261209-170555`):
 - Older profile names (sis-susadmin, advise-leaf, *_AdministratorAccess, AdministratorAccess-<id>) still exist but prefer these.
 
 **Why:** the user used to paste temporary keys; I must not write real AWS keys/tokens to files on their behalf, so SSO profiles are the working path.
-**How to apply:** use `--profile <name>` above; if expired, ask the user to run the login shortcut. All profiles are admin — treat every call as able to change prod. No read-only role exists yet.
+**How to apply:** at the start of AWS work, run `cmd //c "%USERPROFILE%\.aws\advise-sso-login.bat /nopause"` in the BACKGROUND (skips login if still valid; otherwise opens the user's browser — ask them to approve) and read its output; then use `--profile <name>`. Verified working 2026-12-10. All profiles are admin — treat every call as able to change prod. No read-only role exists yet.
