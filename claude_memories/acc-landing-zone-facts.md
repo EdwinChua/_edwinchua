@@ -20,3 +20,5 @@ Measured 2026-12-18 by live probes (SCP text itself is unreadable from the membe
 - Detective: Security Hub FSBP + CIS 5.0 + NIST 800-171, Inspector continuous ECR scanning, Wiz, FMS admin = network acct. Org backup policy backs up anything tagged env=prod/test to central vaults.
 
 Context: the plan is a wholesale move of our ADVISE org's accounts into A*CC, then enforce SCPs once compliant. Use AWS Organizations direct account transfer (Nov 2025) for members; sis-admin (mgmt) moves last. Full write-up: shared doc https://claude.ai/artifact/4pvoRQTh7UyH4eMeJiCkfa and vault note `aws/A-CC Migration - Measured Findings.md` (replaced the desk-based ingress/egress note, which the user said to ignore). See [[aws-sso-advise-profiles]], [[dsae-aws-knowledge-vault]].
+
+Decision 2026-12-18: Green Compass gets its own databases (off `lcav2-production`), retiring the GC↔LCA VPC peering `pcx-0a696628339fc76e8` before the move, so no cross-account Transit Gateway route is needed. The TGW question was dropped from the A*CC email. Once done, `lcav2-production`'s force_ssl=0 may be revisitable (see [[lcav2-production-pg17-force-ssl]]).
